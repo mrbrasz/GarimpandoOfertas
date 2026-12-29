@@ -22,7 +22,7 @@ function when(t){const d=new Date(t);if(!t||isNaN(d))return '';const m=Math.max(
  return `<time title="${d.toLocaleDateString('pt-BR')} às ${hm}">${txt}</time>`}
 const meta=(s,t)=>`<div class="row meta"><span class="status ${s}">${LABEL[s]}</span><small>${when(t)}</small></div>`;
 function go(s,p){const l=link(s,p)?s:Object.keys(p.urls||{})[0];return l?`<a class="cta" target="_blank" rel="noopener" href="${link(l,p)}">${l===s?'Ir para a Loja':'Ver na '+STORES[l][0]}</a>`:'<button disabled>Link direto não cadastrado</button>'}
-function card(p){const[s,v]=Calc.best(p),x=st(p),on=x==='ok',alvo=store.get('alvo'+p.id),seals=on?[v<=Math.min(...p.hist)&&'Menor em 90d',p.coupon&&'Cupom ativo'].filter(Boolean):[];
+function card(p){const[s,v]=Calc.best(p),x=st(p),on=x==='ok',alvo=store.get('alvo'+p.id),seals=on?[!p.real&&v<=Math.min(...p.hist)&&'Menor em 90d',p.coupon&&'Cupom ativo'].filter(Boolean):[];
  return `<article class="card ${on?'':'off'} ${on&&alvo&&v<=alvo?'hit':''}">${meta(x,p.posted)}<div class="img">${pic(p)}</div>
  <span class="store" data-s="${s}">${STORES[s][0]}</span><strong>${p.name}</strong><div class="row"><s>${brl(p.old)}</s><b>-${Calc.off(p)}%</b></div>
  <div class="row">${seals.map(t=>`<span class="badge">${t}</span>`).join('')}</div><div class="price">${brl(v)}</div><small class="why">${p.motivoDesconto||''}</small>${alvo?`<small>Preço alvo: ${brl(alvo)}</small>`:''}
@@ -37,7 +37,8 @@ function list(){const f=filters(),o=$('#sort').value;
  const hit=(name,s)=>!f.q||name.toLowerCase().includes(f.q)||STORES[s][0].toLowerCase().includes(f.q);
  if(cat==='cup'){const r=COUPONS.filter(c=>(f.all||(c[5]||'ok')==='ok')&&(!f.lojas.length||f.lojas.includes(c[0]))&&hit(c[2],c[0]));return `<div class="grid">${r.map(coupon).join('')||'Nenhum cupom com esses filtros.'}</div>`}
  // com lojas marcadas, o card usa só as ofertas delas
- const r=PRODUCTS.map(p=>f.lojas.length?{...p,offers:Object.fromEntries(Object.entries(p.offers).filter(([s])=>f.lojas.includes(s)))}:p).filter(p=>{if(!Object.keys(p.offers).length)return false;const[s,v]=Calc.best(p);
+ const real=PRODUCTS.some(p=>p.real);
+ const r=PRODUCTS.filter(p=>!real||p.real).map(p=>f.lojas.length?{...p,offers:Object.fromEntries(Object.entries(p.offers).filter(([s])=>f.lojas.includes(s)))}:p).filter(p=>{if(!Object.keys(p.offers).length)return false;const[s,v]=Calc.best(p);
   return (cat==='all'||p.cat===cat)&&hit(p.name,s)&&(f.all||st(p)==='ok')&&v>=f.min&&(!f.max||v<=f.max)&&Calc.off(p)>=f.off&&(!f.cup||p.coupon)})
   .sort((a,b)=>o==='price'?Calc.best(a)[1]-Calc.best(b)[1]:o==='off'?Calc.off(b)-Calc.off(a):new Date(b.posted||0)-new Date(a.posted||0));
  return `<div class="grid">${r.slice(0,limit).map(card).join('')||'Nenhuma oferta com esses filtros.'}</div>${r.length>limit?`<p><button data-more>Carregar mais (${r.length-limit})</button></p>`:''}`}
@@ -78,7 +79,7 @@ function render(){const offers=tab==='home';
  $('#tabs').innerHTML=Object.entries({home:'Ofertas',vs:'Comparar',pc:'Montar PC'}).map(([k,n])=>`<button data-tab="${k}" class="${k===tab?'on':''}">${n}</button>`).join('');
  $('#side').hidden=$('#tools').hidden=$('#chips').hidden=!offers;document.querySelector('.layout').classList.toggle('wide',!offers);
  const inc=$('[name=st][value=all]').checked;
- $('#cats').innerHTML=Object.entries(CATS).map(([k,n])=>`<button type="button" data-cat="${k}" class="${k===cat?'on':''}">${n} <small>${k==='cup'?COUPONS.filter(c=>inc||(c[5]||'ok')==='ok').length:PRODUCTS.filter(p=>(k==='all'||p.cat===k)&&(inc||st(p)==='ok')).length}</small></button>`).join('');
+ $('#cats').innerHTML=Object.entries(CATS).map(([k,n])=>`<button type="button" data-cat="${k}" class="${k===cat?'on':''}">${n} <small>${k==='cup'?COUPONS.filter(c=>inc||(c[5]||'ok')==='ok').length:PRODUCTS.filter(p=>(!PRODUCTS.some(x=>x.real)||p.real)&&(k==='all'||p.cat===k)&&(inc||st(p)==='ok')).length}</small></button>`).join('');
  $('#chips').innerHTML=chips().map(([k,n])=>`<button data-chip="${k}" aria-label="Remover ${n}">${n} ×</button>`).join('');
  $('#view').innerHTML=tab==='vs'?versus():tab==='pc'?builder():list();icons()}
 function compare(id){const p=byId(id),o=Object.entries(p.offers).sort((a,b)=>a[1]-b[1]),h=p.hist,v=o[0][1],avg=h.reduce((a,b)=>a+b)/h.length;
@@ -115,9 +116,9 @@ async function refresh(){let changed=merge(extras());
  for(const u of ['data/ofertas.json',CONFIG.DATA_URL])if(u)try{const r=await fetch(u,{cache:'no-store'});if(r.ok)changed=merge(await r.json())||changed}catch{}
  if(changed&&tab==='home'&&!$('#modal').open)render()}
 function form(){const m=$('#modal'),opt=o=>Object.entries(o).map(([k,v])=>`<option value="${k}">${v[0]?.length>1?v[0]:v}</option>`).join('');
- m.innerHTML=`<h2>Adicionar oferta de teste</h2><p>Fica salva só neste aparelho.</p><form id="new" method="dialog" class="stack"><input name="name" placeholder="Nome do produto" required><select name="loja">${opt(STORES).replace('value="ml"','value="ml" selected')}</select><select name="cat">${opt(Object.fromEntries(Object.entries(CATS).filter(([k])=>k!=='all'&&k!=='cup')))}</select><input name="preco" type="number" min="1" step="0.01" placeholder="Preço atual" required><input name="old" type="number" min="1" step="0.01" placeholder="Preço antigo"><input name="url" type="url" pattern="https://.*" placeholder="https://link-do-produto"><button class="cta">Salvar</button></form><form method="dialog"><button>Fechar</button></form>`;m.showModal()}
+ m.innerHTML=`<h2>Adicionar oferta de teste</h2><p>Fica salva só neste aparelho.</p><form id="new" method="dialog" class="stack"><input name="name" placeholder="Nome do produto" required><select name="loja">${opt(STORES).replace('value="ml"','value="ml" selected')}</select><select name="cat">${opt(Object.fromEntries(Object.entries(CATS).filter(([k])=>k!=='all'&&k!=='cup')))}</select><input name="preco" type="number" min="1" step="0.01" placeholder="Preço atual" required><input name="old" type="number" min="1" step="0.01" placeholder="Preço antigo"><input name="img" type="url" pattern="https://.*" placeholder="https://link-da-foto"><input name="url" type="url" pattern="https://.*" placeholder="https://link-do-produto"><button class="cta">Salvar</button></form><form method="dialog"><button>Fechar</button></form>`;m.showModal()}
 document.addEventListener('submit',e=>{if(e.target.id!=='new')return;e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),v=+f.preco;
- const o={id:Date.now(),name:esc(f.name),cat:f.cat,offers:{[f.loja]:v},old:+f.old||v,urls:f.url.startsWith('https://')?{[f.loja]:esc(f.url)}:{},posted:Date.now(),motivoDesconto:'Cadastrada manualmente'};
+ const o={id:Date.now(),name:esc(f.name),cat:f.cat,offers:{[f.loja]:v},old:+f.old||v,urls:f.url.startsWith('https://')?{[f.loja]:esc(f.url)}:{},img:f.img.startsWith('https://')?esc(f.img):'',posted:Date.now(),motivoDesconto:'Cadastrada manualmente'};
  try{localStorage.setItem('extras',JSON.stringify([...extras(),o]))}catch{}merge([o]);$('#modal').close();tab='home';render()});
 $('#qx').onclick=()=>{$('#q').value='';render()};
 $('#sug').innerHTML=PRODUCTS.map(p=>`<option value="${p.name.replace(/"/g,'&quot;')}">`).join('');
