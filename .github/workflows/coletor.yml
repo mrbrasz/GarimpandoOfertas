@@ -1,0 +1,16 @@
+name: coletor
+on:
+  schedule: [{cron: '17 * * * *'}]
+  workflow_dispatch:
+permissions: {contents: write}
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node coletor/coletar.js
+        env: {FEED_URL: '${{ secrets.FEED_URL }}'}
+      - run: |
+          git config user.name bot && git config user.email bot@users.noreply.github.com
+          git add data/ofertas.json
+          git diff --cached --quiet || (git commit -m "ofertas" && git push)

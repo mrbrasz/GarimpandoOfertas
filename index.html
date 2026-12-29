@@ -2,7 +2,7 @@
 <meta name="claude:search" content="Demonstração de site de ofertas e cupons de tecnologia e casa. Permite filtrar ofertas, copiar cupons, comparar preços e peças e simular um PC gamer, com dados fictícios. Tema claro ou escuro.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="css/style.css"></head><body>
-<header class="row"><strong class="logo"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="var(--tag)" d="M6 3h12l4 6-10 12L2 9z"/></svg>Garimpando Ofertas</strong><input id="q" type="search" placeholder="Buscar produto, marca ou loja..." aria-label="Buscar"><nav id="tabs" class="row"></nav><button id="theme">Tema claro/escuro</button></header>
+<header class="row"><strong class="logo"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="var(--tag)" d="M6 3h12l4 6-10 12L2 9z"/></svg>Garimpando Ofertas</strong><div class="search"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" list="sug" placeholder="Buscar produto, marca ou loja..." aria-label="Buscar"><button id="qx" aria-label="Limpar busca">×</button><datalist id="sug"></datalist></div><div class="row right"><nav id="tabs" class="row"></nav><button id="theme">Tema claro/escuro</button></div></header>
 <div class="layout"><aside id="side" aria-label="Filtros"><form id="filters"><div class="row"><button type="button" data-clear>Limpar filtros</button><button type="button" class="mob" data-drawer>Fechar</button></div>
 
 <fieldset><legend>Categorias</legend><div id="cats"></div></fieldset>
@@ -11,7 +11,7 @@
 <fieldset><legend>Preço (R$)</legend><div class="row"><input id="min" type="number" min="0" placeholder="Mínimo" aria-label="Preço mínimo"><input id="max" type="number" min="0" placeholder="Máximo" aria-label="Preço máximo"></div></fieldset>
 <label>Desconto mínimo<select id="off"><option value="0">Qualquer</option><option value="10">10%+</option><option value="20">20%+</option><option value="40">40%+</option><option value="50">50%+</option></select></label>
 <label><input id="cup" type="checkbox">Apenas com cupom</label></form></aside>
-<div class="content"><div class="row" id="tools"><button class="mob" data-drawer>Filtros</button><select id="sort" aria-label="Ordenar"><option value="new">Mais recentes</option><option value="price">Menor preço</option><option value="off">Maior desconto</option></select></div><div class="row" id="chips"></div><main id="view"></main></div></div>
+<div class="content"><div class="row" id="tools"><button class="mob" data-drawer>Filtros</button><button data-new>Adicionar oferta de teste</button><select id="sort" aria-label="Ordenar"><option value="new">Mais recentes</option><option value="price">Menor preço</option><option value="off">Maior desconto</option></select></div><div class="row" id="chips"></div><main id="view"></main></div></div>
 <footer><small>Demonstração: preços, cupons, horários e estoque são exemplos. Confira o valor na loja.</small></footer><dialog id="modal"></dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js"></script>

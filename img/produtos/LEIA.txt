@@ -1,0 +1,1 @@
+Coloque aqui fotos suas (ex.: 1.jpg) e aponte em IMAGES, em js/mockData.js: {1:"img/produtos/1.jpg"}

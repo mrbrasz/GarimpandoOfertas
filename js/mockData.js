@@ -53,5 +53,17 @@ PRODUCTS.find(x=>x.id===5).posted=Date.now()-5*60000;
 const LINKS={1:{kbm:'https://www.kabum.com.br/produto/405799'},4:{kbm:'https://www.kabum.com.br/produto/1078258'}};
 const byN=id=>PRODUCTS.find(x=>x.id===id);
 byN(4).name='RTX 4060 8GB PCYes';byN(16).type='mouse';byN(18).type='cadeira';byN(20).type='headset';
-byN(1).img=byN(1).img||'https://images.kabum.com.br/produtos/fotos/405799/processador-amd-ryzen-5-7600-5-2ghz-max-turbo-cache-38mb-am5-6-nucleos-video-integrado-100-100001015box_1673290816_original.jpg';
 PRODUCTS.forEach(x=>{x.urls=LINKS[x.id]||{};x.motivoDesconto=x.coupon?`Desconto no Pix + cupom ${x.coupon}`:'Preço à vista no Pix'});
+
+// celulares: especificações de memória, confira no fabricante. perf é um índice estimado.
+const ph=(SoC,perf,Hz,pol,cam,front,mah,W,IP)=>({SoC,perf,'Tela (pol)':pol,'Taxa (Hz)':Hz,'Câmera principal (MP)':cam,'Frontal (MP)':front,'Bateria (mAh)':mah,'Carga (W)':W,'Proteção IP':IP,NFC:'Sim','5G':'Sim'});
+byN(14).specs=ph('Exynos 1480',58,120,6.6,50,32,5000,25,'IP67');byN(15).specs=ph('Dimensity 8300 Ultra',74,120,6.67,64,16,5000,67,'IP54');
+const add=(id,name,cat,type,v,loja,specs)=>{const x=p(id,name,cat,type,'',Math.round(v*1.2),{[loja]:v},specs);Object.assign(x,{posted:Date.now()-id*600000,status:'ok',urls:{},motivoDesconto:'Preço à vista no Pix'});PRODUCTS.push(x)};
+add(36,'Moto G85 256GB','cel','phone',1499,'ml',ph('Snapdragon 6s Gen 3',42,120,6.67,50,32,5000,30,'IP52'));
+add(37,'Redmi Note 13 Pro 5G','cel','phone',1699,'ml',ph('Snapdragon 7s Gen 2',52,120,6.67,200,16,5100,67,'IP54'));
+[[40,'Ryzen 5 5600','cpu',749,{Soquete:'AM4',Núcleos:6,TDP:65,perf:55}],[41,'Core i7-14700K','cpu',2399,{Soquete:'LGA1700',Núcleos:20,TDP:253,perf:92}],
+[42,'RX 6600 8GB','gpu',1299,{VRAM:8,Barramento:128,TDP:132,Comprimento:240,perf:38}],[43,'RTX 4070 Super 12GB','gpu',4199,{VRAM:12,Barramento:192,TDP:220,Comprimento:300,perf:85}],[44,'RTX 4080 Super 16GB','gpu',6999,{VRAM:16,Barramento:256,TDP:320,Comprimento:336,perf:110}],
+[45,'Placa-mãe A520M','mobo',449,{Soquete:'AM4',RAM:'DDR4'}],[46,'Placa-mãe Z790','mobo',1699,{Soquete:'LGA1700',RAM:'DDR5'}],[47,'RAM 16GB DDR5 5600','ram',429,{RAM:'DDR5',GB:16}],[48,'RAM 32GB DDR4 3600','ram',519,{RAM:'DDR4',GB:32}],
+[49,'SSD NVMe Gen4 2TB','ssd',849,{Leitura:7000}],[50,'SSD SATA 480GB','ssd',229,{Leitura:550}],[51,'HD 4TB 5400rpm','hdd',699,{RPM:5400}],[52,'Fonte 850W 80+ Gold','psu',699,{Watts:850}],[53,'Gabinete compacto mATX','case',199,{GPUmax:280}],[54,'Water cooler 240mm','cooler',399,{Suporta:250}]].forEach(([i,n,t,v,s])=>add(i,n,'hw',t,v,'ml',s));
+[[55,'Monitor 34" ultrawide','monitor',1899],[56,'Teclado sem fio','teclado',259],[57,'Mouse leve 26K DPI','mouse',299],[58,'Headset sem fio','headset',449],[59,'Microfone condensador XLR','mic',499],[60,'Webcam 1440p','webcam',349],[61,'Mousepad XL','mousepad',89]].forEach(([i,n,t,v])=>add(i,n,'per',t,v,'ml',{}));
+byN(12).specs={Leitura:3500};byN(13).specs={GPUmax:340};byN(23).specs={RPM:7200};byN(24).specs={Suporta:150};byN(4).specs={...byN(4).specs,VRAM:8,Barramento:128,Comprimento:250};byN(5).specs={...byN(5).specs,VRAM:16,Barramento:256,Comprimento:320};

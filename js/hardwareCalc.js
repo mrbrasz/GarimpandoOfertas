@@ -3,7 +3,9 @@ const Calc={
  off:p=>Math.max(0,Math.round((1-Calc.best(p)[1]/p.old)*100)),
  // custo-benefício: desempenho por real, relativo ao melhor do mesmo tipo (0 a 100)
  score(p,all){const r=x=>x.specs.perf/Calc.best(x)[1];return Math.round(r(p)/Math.max(...all.filter(x=>x.type===p.type).map(r))*100)},
- compat({cpu,mobo,ram,gpu,psu}){const e=[];
+ compat({cpu,mobo,ram,gpu,psu,case:box,cooler}){const e=[];
+  if(gpu?.specs.Comprimento>box?.specs.GPUmax)e.push(`A placa de vídeo (${gpu.specs.Comprimento} mm) não cabe no gabinete (máx. ${box.specs.GPUmax} mm). Confira a medida do modelo exato.`);
+  if(cpu?.specs.TDP>cooler?.specs.Suporta)e.push(`O cooler dissipa cerca de ${cooler.specs.Suporta} W, menos que os ${cpu.specs.TDP} W da CPU: ela vai esquentar e reduzir o clock.`);
   if(cpu&&mobo&&cpu.specs.Soquete!==mobo.specs.Soquete)e.push(`Soquete incompatível: a CPU é ${cpu.specs.Soquete} e a placa-mãe é ${mobo.specs.Soquete}, então o processador não encaixa.`);
   if(ram&&mobo&&ram.specs.RAM!==mobo.specs.RAM)e.push(`A placa-mãe só aceita ${mobo.specs.RAM}; o encaixe da outra geração é diferente.`);
   const w=Math.ceil(((cpu?.specs.TDP||0)+(gpu?.specs.TDP||0)+100)*1.3/50)*50;
