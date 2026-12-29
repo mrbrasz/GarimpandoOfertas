@@ -2,11 +2,9 @@
 <meta name="claude:search" content="Demonstração de site de ofertas e cupons de tecnologia e casa. Permite filtrar ofertas, copiar cupons, comparar preços e peças e simular um PC gamer, com dados fictícios. Tema claro ou escuro.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="css/style.css"></head><body>
-<header class="row"><strong class="logo"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="var(--tag)" d="M6 3h12l4 6-10 12L2 9z"/></svg>Garimpando Ofertas</strong><nav id="tabs" class="row"></nav><button id="theme">Tema claro/escuro</button></header>
-<section class="hero"><h1>Descontos e cupons para a casa toda, reunidos em um só lugar.</h1><p>Eletrodomésticos, móveis, cozinha, acessórios e tecnologia no Mercado Livre, Amazon, KaBuM!, Magazine Luiza, AliExpress, Shopee, Pichau e TerabyteShop.</p></section>
-<p class="note">Demonstração: ofertas, cupons, horários, estoque e histórico são fictícios.</p>
+<header class="row"><strong class="logo"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="var(--tag)" d="M6 3h12l4 6-10 12L2 9z"/></svg>Garimpando Ofertas</strong><input id="q" type="search" placeholder="Buscar produto, marca ou loja..." aria-label="Buscar"><nav id="tabs" class="row"></nav><button id="theme">Tema claro/escuro</button></header>
 <div class="layout"><aside id="side" aria-label="Filtros"><form id="filters"><div class="row"><button type="button" data-clear>Limpar filtros</button><button type="button" class="mob" data-drawer>Fechar</button></div>
-<input id="q" type="search" placeholder="Buscar produto ou loja" aria-label="Buscar">
+
 <fieldset><legend>Categorias</legend><div id="cats"></div></fieldset>
 <fieldset><legend>Lojas</legend><label><input type="checkbox" name="loja" value="amz">Amazon</label><label><input type="checkbox" name="loja" value="ml">Mercado Livre</label><label><input type="checkbox" name="loja" value="kbm">KaBuM!</label><label><input type="checkbox" name="loja" value="shp">Shopee</label><label><input type="checkbox" name="loja" value="ali">AliExpress</label><label><input type="checkbox" name="loja" value="mag">Magalu</label><label><input type="checkbox" name="loja" value="pch">Pichau</label><label><input type="checkbox" name="loja" value="tb">TerabyteShop</label></fieldset>
 <fieldset><legend>Status</legend><label><input type="radio" name="st" value="ok" checked>Apenas disponíveis</label><label><input type="radio" name="st" value="all">Incluir esgotadas</label></fieldset>
@@ -14,7 +12,7 @@
 <label>Desconto mínimo<select id="off"><option value="0">Qualquer</option><option value="10">10%+</option><option value="20">20%+</option><option value="40">40%+</option><option value="50">50%+</option></select></label>
 <label><input id="cup" type="checkbox">Apenas com cupom</label></form></aside>
 <div class="content"><div class="row" id="tools"><button class="mob" data-drawer>Filtros</button><select id="sort" aria-label="Ordenar"><option value="new">Mais recentes</option><option value="price">Menor preço</option><option value="off">Maior desconto</option></select></div><div class="row" id="chips"></div><main id="view"></main></div></div>
-<dialog id="modal"></dialog>
+<footer><small>Demonstração: preços, cupons, horários e estoque são exemplos. Confira o valor na loja.</small></footer><dialog id="modal"></dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js"></script>
 <script src="config/affiliates.js"></script><script src="js/mockData.js"></script><script src="js/hardwareCalc.js"></script><script src="js/app.js"></script></body></html>

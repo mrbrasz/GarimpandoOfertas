@@ -21,8 +21,9 @@ async function ciclo(){
   const [loja,preco]=Object.entries(p.offers).sort((a,b)=>a[1]-b[1])[0],off=Math.round((1-preco/p.old)*100);
   const id=`${p.id}:${loja}:${preco}`; // novo preço = nova oferta
   if((p.status||'ok')!=='ok'||off<+MIN_DESCONTO||ja.has(id))continue;
-  const texto=`${DEMO?'<b>[TESTE, oferta fictícia]</b>\n':''}<b>${esc(p.name)}</b>\n${STORES[loja][0]}, ${off}% de desconto\n<s>${brl(p.old)}</s>\n<b>${brl(preco)}</b>${p.coupon?`\nCupom: <code>${esc(p.coupon)}</code>`:''}`;
-  const url=gerarLinkAfiliado(STORES[loja][1]+encodeURIComponent(p.name),loja);
+  const texto=`${DEMO?'<b>[TESTE, oferta fictícia]</b>\n':''}<b>${esc(p.name)}</b>\n${STORES[loja][0]}, ${off}% de desconto\n<s>${brl(p.old)}</s>\n<b>${brl(preco)}</b>${p.motivoDesconto?`\n${esc(p.motivoDesconto)}`:''}${p.coupon?`\nCupom: <code>${esc(p.coupon)}</code>`:''}`;
+  if(!p.urls?.[loja])continue; // só envia com link direto
+  const url=gerarLinkAfiliado(p.urls[loja],loja);
   if(simular){console.log('SIMULAÇÃO\n'+texto+'\n'+url+'\n');continue}
   // foto: URL completa, ou caminho relativo somado a SITE_URL
   const foto=/^https?:/.test(p.img)?p.img:p.img&&SITE_URL?new URL(p.img,SITE_URL).href:'';

@@ -34,3 +34,24 @@ const AGO=[12,180,1500,45,300,2900,90,600];
 PRODUCTS.forEach((x,i)=>{x.posted=Date.now()-(AGO[i%8]+i)*60000;x.status=x.id===5?'esgotado':'ok'});
 COUPONS.forEach((c,i)=>{c[4]=Date.now()-AGO[i]*60000;c[5]=i===3?'expirado':'ok'});
 PRODUCTS.find(x=>x.id===5).posted=Date.now()-5*60000;
+
+// peças e periféricos de exemplo: id|nome|tipo|categoria|loja|preço
+`23|HD 2TB 7200rpm|hdd|hw|kbm|429
+24|Cooler air 120mm|cooler|hw|pch|149
+25|Monitor 24" 165Hz|monitor|per|amz|799
+26|Monitor 27" QHD|monitor|per|kbm|1399
+27|Teclado mecânico ABNT2|teclado|per|ml|199
+28|Microfone USB|mic|per|shp|179
+29|Webcam Full HD|webcam|per|amz|159
+30|Mousepad grande|mousepad|per|shp|49
+31|Caixa de som 2.0|som|per|mag|119
+32|Controle sem fio|controle|per|ml|249
+33|Mesa gamer 120cm|mesa|mov|mag|449
+34|No-break 700VA|nobreak|per|kbm|499
+35|Hub USB 3.0|hub|per|ali|59`.split('\n').forEach(l=>{const[i,n,t,c,s,v]=l.split('|');const x=p(+i,n,c,t,'',Math.round(v*1.25),{[s]:+v});x.posted=Date.now()-i*3600000;x.status='ok';PRODUCTS.push(x)});
+// LINKS DIRETOS verificados em 29/12/2026. Acrescente id:{loja:'URL do produto'}
+const LINKS={1:{kbm:'https://www.kabum.com.br/produto/405799'},4:{kbm:'https://www.kabum.com.br/produto/1078258'}};
+const byN=id=>PRODUCTS.find(x=>x.id===id);
+byN(4).name='RTX 4060 8GB PCYes';byN(16).type='mouse';byN(18).type='cadeira';byN(20).type='headset';
+byN(1).img=byN(1).img||'https://images.kabum.com.br/produtos/fotos/405799/processador-amd-ryzen-5-7600-5-2ghz-max-turbo-cache-38mb-am5-6-nucleos-video-integrado-100-100001015box_1673290816_original.jpg';
+PRODUCTS.forEach(x=>{x.urls=LINKS[x.id]||{};x.motivoDesconto=x.coupon?`Desconto no Pix + cupom ${x.coupon}`:'Preço à vista no Pix'});

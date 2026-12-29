@@ -1,1 +1,1 @@
-[{"id":1,"name":"Nome do produto","cat":"hw","type":"ssd","old":500,"offers":{"kbm":399},"specs":{},"coupon":"","posted":"2026-12-28T23:15:00-03:00","status":"ok","img":"https://URL-DA-FOTO"}]
+[{"id":1,"name":"Nome do produto","cat":"hw","type":"ssd","old":500,"offers":{"kbm":399},"urls":{"kbm":"https://URL-DA-PAGINA-DO-PRODUTO"},"motivoDesconto":"Desconto no Pix","specs":{},"coupon":"","posted":"2026-12-28T23:15:00-03:00","status":"ok","img":"https://URL-DA-FOTO"}]
